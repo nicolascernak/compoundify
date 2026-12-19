@@ -22,3 +22,10 @@ create policy "own months" on public.months for all to authenticated
 
 grant select, insert, update, delete on public.settings, public.months to authenticated;
 revoke all on public.settings, public.months from anon;
+
+-- Lets signed-in people delete their own account (and, through "on delete cascade", all their numbers).
+create or replace function public.delete_my_account() returns void
+  language sql security definer set search_path = ''
+  as $$ delete from auth.users where id = auth.uid(); $$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;

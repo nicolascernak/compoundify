@@ -6,8 +6,7 @@
 <title>Compoundify: track your balance month by month</title>
 <meta name="description" content="Compoundify is a free personal finance tracker. Enter what you start with, add each month's profit, and watch your balance grow.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:dark;--bg:#0a2540;--bg2:#0f3157;--bg3:#143c69;--sky:#8fd3ff;--ink:#fff;--mute:#a9c3dd;--pink:#ff5c8a;--line:rgba(143,211,255,.22);--onacc:#1a0610;--faint:rgba(143,211,255,.08)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -210,6 +209,15 @@ footer{color:var(--mute);font-size:14px}
 .alinks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
 .alinks[hidden]{display:none}
 .linkb{background:none;border:0;padding:0;min-height:0;color:var(--sky);font:inherit;text-decoration:underline;cursor:pointer;box-shadow:none!important;transform:none!important}
+#delq{border:0;border-radius:18px;padding:0;background:var(--bg2);color:var(--ink);width:min(440px,calc(100vw - 32px));box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#delq::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+.dlg{display:grid;gap:14px;padding:clamp(20px,4vw,30px)}.dlg h2{margin:0}
+.danger{color:var(--pink)!important;border-color:color-mix(in srgb,var(--pink) 45%,transparent)!important}
+.danger-fill{background:var(--pink)!important}
+footer .fine{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px}
+footer a{color:var(--sky)}
+:root[lang=sk] [data-l=en],:root:not([lang=sk]) [data-l=sk]{display:none}
+#privv .wrap{max-width:760px}#privv h2{margin-top:28px}#privv li{margin:6px 0}#privv p,#privv li{line-height:1.6}#privv a{color:var(--sky)}
 </style>
 <script>document.documentElement.classList.add('intro')</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -337,7 +345,7 @@ footer{color:var(--mute);font-size:14px}
       <div class="card" id="acctcard">
         <h2>Your account</h2>
         <p style="margin:0" id="acctline">You're not signed in. Your numbers are saved in this browser only.</p>
-        <div class="btns"><button class="ghost" id="acctgo" type="button">Sign in or create an account</button></div>
+        <div class="btns"><button class="ghost" id="acctgo" type="button">Sign in or create an account</button><button class="ghost danger" id="delgo" type="button" hidden>Delete my account</button></div>
       </div>
       <div class="card">
         <h2>Your name</h2>
@@ -376,10 +384,80 @@ footer{color:var(--mute);font-size:14px}
   </div>
 </section>
 
+<section class="band" id="privv" hidden>
+  <div class="wrap">
+    <a href="#overview" style="color:var(--sky);text-decoration:none;display:inline-flex;min-height:44px;align-items:center">← Back to your balance</a>
+    <div data-l="en">
+      <h1>Privacy policy</h1>
+      <p class="note">Last updated: 19 December 2026</p>
+      <p>Compoundify is a free tool for tracking your balance month by month. This page explains what data it keeps, why, and what you can do about it.</p>
+      <h2>What we store</h2>
+      <ul>
+        <li><b>Without an account:</b> everything you enter (your starting amount, monthly profits, settings and the name for the greeting) stays in your browser's storage on your own device. It is never sent to us.</li>
+        <li><b>With an account:</b> your email address, your password (stored only in scrambled, hashed form that nobody can read), and the numbers and settings you enter.</li>
+        <li><b>Technical logs:</b> our hosting provider records basic technical data, such as IP addresses, to deliver the site and keep it secure.</li>
+      </ul>
+      <h2>Why we use it</h2>
+      <p>Only to run Compoundify: to sign you in and show you your own numbers on any device. The legal basis is providing the service you asked for (GDPR Article 6(1)(b)) and our legitimate interest in keeping the site secure (Article 6(1)(f)).</p>
+      <h2>What we don't do</h2>
+      <p>No ads, no analytics or tracking, no marketing cookies, and we never sell or share your data. The site uses your browser's storage only to remember your settings and keep you signed in.</p>
+      <h2>Who processes it for us</h2>
+      <ul>
+        <li><b>Supabase</b> stores accounts and saved numbers.</li>
+        <li><b>Netlify</b> hosts the website.</li>
+      </ul>
+      <p>They handle data on our behalf under their own data protection terms. Some processing may happen outside the EU, protected by safeguards such as the EU Standard Contractual Clauses.</p>
+      <h2>How long we keep it</h2>
+      <p>Account data is kept until you delete your account. Data saved in your browser stays until you clear it.</p>
+      <h2>Your rights and deleting your data</h2>
+      <p>You can see and change your numbers at any time on the site. To delete everything, sign in and go to <b>Settings → Your account → Delete my account</b>. This permanently removes your account and all your numbers straight away. To remove data saved only in your browser, clear this site's data in your browser settings.</p>
+      <p>Under the GDPR you also have the right to access, correct and export your data and to object to how it is used. You can complain to your data protection authority. In Slovakia that is the <a href="https://dataprotection.gov.sk" rel="noopener">Office for Personal Data Protection</a>.</p>
+      <h2>Not financial advice</h2>
+      <p>Compoundify is a tracking tool. It doesn't give financial, investment or tax advice, and its projections are illustrations, not promises. Real returns go up and down.</p>
+      <h2>Changes</h2>
+      <p>If this policy changes, we'll update it here and change the date at the top.</p>
+    </div>
+    <div data-l="sk">
+      <h1>Ochrana osobných údajov</h1>
+      <p class="note">Posledná aktualizácia: 19. decembra 2026</p>
+      <p>Compoundify je bezplatný nástroj na sledovanie zostatku mesiac po mesiaci. Táto stránka vysvetľuje, aké údaje uchováva, prečo a čo s tým môžeš urobiť.</p>
+      <h2>Čo uchovávame</h2>
+      <ul>
+        <li><b>Bez účtu:</b> všetko, čo zadáš (počiatočná suma, mesačné zisky, nastavenia a meno pre pozdrav), zostáva v úložisku tvojho prehliadača na tvojom zariadení. Nikdy sa k nám neodosiela.</li>
+        <li><b>S účtom:</b> tvoja e-mailová adresa, heslo (uložené iba v zašifrovanej, hašovanej podobe, ktorú nikto nedokáže prečítať) a čísla a nastavenia, ktoré zadáš.</li>
+        <li><b>Technické záznamy:</b> náš poskytovateľ hostingu zaznamenáva základné technické údaje, napríklad IP adresy, aby mohol stránku doručiť a chrániť.</li>
+      </ul>
+      <h2>Prečo ich používame</h2>
+      <p>Iba na prevádzku Compoundify: aby sme ťa mohli prihlásiť a zobraziť ti tvoje čísla na akomkoľvek zariadení. Právnym základom je poskytovanie služby, o ktorú žiadaš (článok 6 ods. 1 písm. b) GDPR), a náš oprávnený záujem na bezpečnosti stránky (článok 6 ods. 1 písm. f)).</p>
+      <h2>Čo nerobíme</h2>
+      <p>Žiadne reklamy, žiadna analytika ani sledovanie, žiadne marketingové cookies a tvoje údaje nikdy nepredávame ani nezdieľame. Stránka používa úložisko prehliadača iba na zapamätanie nastavení a prihlásenia.</p>
+      <h2>Kto ich pre nás spracúva</h2>
+      <ul>
+        <li><b>Supabase</b> uchováva účty a uložené čísla.</li>
+        <li><b>Netlify</b> prevádzkuje hosting stránky.</li>
+      </ul>
+      <p>Spracúvajú údaje v našom mene podľa vlastných podmienok ochrany údajov. Časť spracovania môže prebiehať mimo EÚ, chránená zárukami, ako sú štandardné zmluvné doložky EÚ.</p>
+      <h2>Ako dlho ich uchovávame</h2>
+      <p>Údaje účtu uchovávame, kým účet neodstrániš. Údaje uložené v prehliadači zostávajú, kým ich nevymažeš.</p>
+      <h2>Tvoje práva a odstránenie údajov</h2>
+      <p>Svoje čísla môžeš kedykoľvek zobraziť a zmeniť priamo na stránke. Ak chceš všetko odstrániť, prihlás sa a choď do <b>Nastavenia → Tvoj účet → Odstrániť môj účet</b>. Tým sa okamžite a natrvalo odstráni tvoj účet a všetky tvoje čísla. Údaje uložené iba v prehliadači odstrániš vymazaním údajov tejto stránky v nastaveniach prehliadača.</p>
+      <p>Podľa GDPR máš tiež právo na prístup k svojim údajom, ich opravu a prenos a právo namietať proti ich spracúvaniu. Sťažnosť môžeš podať dozornému orgánu. Na Slovensku je to <a href="https://dataprotection.gov.sk" rel="noopener">Úrad na ochranu osobných údajov SR</a>.</p>
+      <h2>Nie je to finančné poradenstvo</h2>
+      <p>Compoundify je nástroj na sledovanie. Neposkytuje finančné, investičné ani daňové poradenstvo a jeho prognózy sú ilustrácie, nie sľuby. Skutočné výnosy kolíšu.</p>
+      <h2>Zmeny</h2>
+      <p>Ak sa tieto zásady zmenia, aktualizujeme ich tu a zmeníme dátum hore.</p>
+    </div>
+  </div>
+</section>
+
 <footer class="band">
   <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
     <span>Compoundify · track your balance, month by month</span>
     <span id="where">Your data is private to you.</span>
+  </div>
+  <div class="wrap fine">
+    <span>Compoundify is a tracking tool, not financial advice. Projections are illustrations only.</span>
+    <span><a href="#privacy">Privacy policy</a> · © 2026 Compoundify</span>
   </div>
 </footer>
 
@@ -394,6 +472,14 @@ footer{color:var(--mute);font-size:14px}
     <div class="alinks" id="alinks"><button type="button" class="linkb" id="aswap">New here? Create an account</button><button type="button" class="linkb" id="aforgot">Forgot password?</button></div>
   </form>
 </dialog>
+<dialog id="delq" aria-labelledby="dtitle">
+  <div class="dlg">
+    <h2 id="dtitle">Delete your account?</h2>
+    <p style="margin:0">This permanently deletes your account and all the numbers saved in it. It can't be undone.</p>
+    <p class="note" id="delmsg" style="margin:0" aria-live="polite"></p>
+    <div class="btns"><button class="primary danger-fill" id="delyes" type="button">Delete forever</button><button class="ghost" id="delno" type="button">Keep my account</button></div>
+  </div>
+</dialog>
 <div id="tip" role="status" aria-live="polite"></div>
 <div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">Undo</button></div>
 
@@ -403,7 +489,7 @@ footer{color:var(--mute);font-size:14px}
 const $=id=>document.getElementById(id);
 const LANG=(()=>{try{const v=localStorage.getItem('compoundify.lang');if(v==='sk'||v==='en')return v}catch(x){}return /^sk\b/i.test(navigator.language||'')?'sk':'en'})();
 const LOC=LANG==='sk'?'sk-SK':undefined;
-const SK={"Compoundify, replay logo animation": "Compoundify, prehrať animáciu loga", "Replay": "Prehrať znova", "Overview": "Prehľad", "Monthly profit": "Mesačný zisk", "Add a month": "Pridať mesiac", "Growth": "Rast", "Settings": "Nastavenia", "Loading your data…": "Načítavam tvoje údaje…", "Sign in": "Prihlásiť sa", "How much money are you starting with?": "S akou sumou začínaš?", "Enter what you have today. Each month you add your profit, and it builds on this amount.": "Zadaj, koľko máš dnes. Každý mesiac pridáš svoj zisk a ten sa pripočíta k tejto sume.", "Starting amount": "Počiatočná suma", "e.g. 5000": "napr. 5000", "Currency": "Mena", "Start tracking": "Začať sledovať", "Cancel": "Zrušiť", "Your balance": "Tvoj zostatok", "Add your first month to get started.": "Začni pridaním prvého mesiaca.", "Starting amount:": "Počiatočná suma:", "· Change": "· Zmeniť", "Total profit so far": "Celkový zisk doteraz", "Average month": "Priemerný mesiac", "Best month": "Najlepší mesiac", "Growth earned": "Získaný rast", "Months tracked": "Sledované mesiace", "Balance over time": "Zostatok v čase", "Profit by month": "Zisk podľa mesiacov", "Each month's profit is added to your balance. A loss, in pink, comes off it.": "Zisk každého mesiaca sa pripočíta k zostatku. Strata, zobrazená ružovou, sa od neho odpočíta.", "Month": "Mesiac", "Choose a month": "Vyber mesiac", "Previous year": "Predchádzajúci rok", "Next year": "Nasledujúci rok", "This month": "Tento mesiac", "Enter profit as": "Zadať zisk ako", "% of balance": "% zo zostatku", "Amount": "Suma", "Profit": "Zisk", "e.g. 1200": "napr. 1200", "Profit as a percentage of your balance": "Zisk ako percento z tvojho zostatku", "Profit percentage slider": "Posuvník percenta zisku", "Profit percentage": "Percento zisku", "Balance after": "Zostatok potom", "Save month": "Uložiť mesiac", "Cancel edit": "Zrušiť úpravu", "Had a loss? Slide below zero or type a minus, like -2%. The percentage is worked out from your balance at the start of that month.": "Prišla strata? Posuň posuvník pod nulu alebo napíš mínus, napríklad -2%. Percento sa počíta zo zostatku na začiatku daného mesiaca.", "History": "História", "Balance": "Zostatok", "No months yet. Your history will show up here.": "Zatiaľ žiadne mesiace. Tu sa zobrazí tvoja história.", "Where your balance could go": "Kam sa môže dostať tvoj zostatok", "Look ahead": "Pozrieť dopredu", "5 years": "5 rokov", "10 years": "10 rokov", "20 years": "20 rokov", "30 years": "30 rokov", "Profit per month": "Zisk za mesiac", "An illustration only: real returns go up and down and aren't guaranteed.": "Iba ilustrácia: skutočné výnosy kolíšu a nie sú zaručené.", "Your balance in 10 years": "Tvoj zostatok o 10 rokov", "Your money and profits": "Tvoje peniaze a zisky", "← Back to your balance": "← Späť na zostatok", "Your account": "Tvoj účet", "You're not signed in. Your numbers are saved in this browser only.": "Momentálne bez prihlásenia. Tvoje čísla sú uložené iba v tomto prehliadači.", "Sign in or create an account": "Prihlásiť sa alebo vytvoriť účet", "Your name": "Tvoje meno", "Name in the welcome greeting": "Meno v uvítacom pozdrave", "Uses the name on your account if left empty": "Ak necháš prázdne, použije sa meno z tvojho účtu", "Entering profit": "Zadávanie zisku", "Each month's profit is entered with a slider as a percentage of your balance. Turn this on to also be able to type a fixed amount instead.": "Zisk každého mesiaca sa zadáva posuvníkom ako percento z tvojho zostatku. Zapni toto, ak chceš môcť namiesto toho zadať aj pevnú sumu.", "Allow entering an amount": "Povoliť zadanie sumy", "Show amounts in": "Zobrazovať sumy v", "This only changes the symbol and formatting. Your numbers stay the same.": "Mení sa iba symbol a formát. Tvoje čísla zostanú rovnaké.", "Colors": "Farby", "Page colors": "Farby stránky", "Yearly return": "Ročný výnos", "Optional. If your money earns interest or investment returns, turn this on and the page adds that growth to your balance every month and shows where it could go.": "Voliteľné. Ak ti peniaze prinášajú úroky alebo výnosy z investícií, zapni toto a stránka každý mesiac pripočíta tento rast k zostatku a ukáže, kam sa môže dostať.", "Use a yearly return": "Použiť ročný výnos", "Yearly return (%)": "Ročný výnos (%)", "You started with": "Tvoja počiatočná suma je", "Change starting amount": "Zmeniť počiatočnú sumu", "Your changes take effect when you press Apply.": "Zmeny sa prejavia po stlačení tlačidla Použiť.", "Apply": "Použiť", "Compoundify · track your balance, month by month": "Compoundify · sleduj svoj zostatok mesiac po mesiaci", "Your data is private to you.": "Tvoje údaje vidíš iba ty.", "Sign in to keep your numbers safe and see them on any device.": "Prihlás sa a tvoje čísla budú v bezpečí a dostupné na akomkoľvek zariadení.", "Email": "E-mail", "Password": "Heslo", "Not now": "Teraz nie", "New here? Create an account": "Prvýkrát tu? Vytvor si účet", "Forgot password?": "Zabudnuté heslo?", "Undo": "Späť", "Deep navy": "Tmavomodrá", "Forest": "Les", "Night plum": "Nočná slivka", "Clean light": "Čistá svetlá", "Warm sand": "Teplý piesok", "Miami Dusk": "Súmrak v Miami", "Welcome back": "Vitaj späť", "Welcome to Compoundify": "Vitaj v Compoundify", "Your starting amount. Add your first month below to build on it.": "Tvoja počiatočná suma. Nižšie pridaj prvý mesiac a stavaj na nej.", "Edit": "Upraviť", "Delete": "Odstrániť", "Start": "Štart", "Edit ": "Upraviť ", "Your balance over time will be drawn here": "Tu sa vykreslí vývoj tvojho zostatku", "That setting did not save. Please try again.": "Toto nastavenie sa neuložilo. Skús to znova.", "Saved to your account. Only you can see your numbers.": "Uložené v tvojom účte. Tvoje čísla vidíš iba ty.", "Saved in this browser only. Sign in to keep it safe across devices.": "Uložené iba v tomto prehliadači. Prihlás sa a budú v bezpečí na všetkých zariadeniach.", "Saved in this browser only.": "Uložené iba v tomto prehliadači.", "Saved in this browser": "Uložené v tomto prehliadači", "Saved to your account": "Uložené v tvojom účte", "Your numbers from this browser are now saved to your account": "Tvoje čísla z tohto prehliadača sú teraz uložené v tvojom účte", "Couldn't reach your account. Saving in this browser for now.": "Nepodarilo sa spojiť s tvojím účtom. Zatiaľ ukladám v tomto prehliadači.", "Account": "Účet", "Sign out": "Odhlásiť sa", "Create your account": "Vytvor si účet", "It's free, and your numbers stay private to you. Anything you've already entered in this browser comes with you.": "Je to zadarmo a tvoje čísla vidíš iba ty. Všetko, čo je už zadané v tomto prehliadači, sa prenesie do účtu.", "Create account": "Vytvoriť účet", "Reset your password": "Obnovenie hesla", "Enter your email and we'll send you a link to choose a new password.": "Zadaj svoj e-mail a pošleme ti odkaz na nastavenie nového hesla.", "Send reset link": "Poslať odkaz", "Choose a new password": "Zvoľ nové heslo", "Enter a new password for your account.": "Zadaj nové heslo pre svoj účet.", "Save password": "Uložiť heslo", "Already have an account? Sign in": "Už máš účet? Prihlás sa", "That email and password don't match. Try again, or reset your password.": "E-mail a heslo sa nezhodujú. Skús to znova alebo si obnov heslo.", "Please confirm your email first. Check your inbox for the link.": "Najprv potvrď svoj e-mail. Odkaz nájdeš v schránke.", "That email already has an account. Try signing in.": "S týmto e-mailom už účet existuje. Skús sa prihlásiť.", "Too many tries. Please wait a minute and try again.": "Príliš veľa pokusov. Počkaj chvíľu a skús to znova.", "Something went wrong. Please try again.": "Niečo sa pokazilo. Skús to znova.", "That did not save. ": "Neuložilo sa to. ", "Your access to this page is view-only.": "K tejto stránke máš prístup iba na čítanie.", "Please try again.": "Skús to znova.", "Pick a month and enter your profit for it.": "Vyber mesiac a zadaj zaň zisk.", "Save changes": "Uložiť zmeny", "Enter your starting amount (0 is fine).": "Zadaj počiatočnú sumu (0 je v poriadku).", "You're set. Add your first month below.": "Hotovo. Nižšie pridaj prvý mesiac.", "Starting amount saved": "Počiatočná suma uložená", "That did not save. Please try again.": "Neuložilo sa to. Skús to znova.", "Change your starting amount": "Zmeň počiatočnú sumu", "Everything on the page is worked out again from the new amount.": "Všetko na stránke sa prepočíta z novej sumy.", "You have changes that aren't applied yet.": "Máš zmeny, ktoré ešte nie sú použité.", "Settings applied": "Nastavenia použité", "Signed out": "Odhlásené", "That didn't work. Please try again.": "Nepodarilo sa. Skús to znova.", "Enter your email address.": "Zadaj svoju e-mailovú adresu.", "Passwords need at least 8 characters.": "Heslo musí mať aspoň 8 znakov.", "Signed in": "Prihlásené", "Account created": "Účet vytvorený", "Almost done. Check your email for a link to confirm your account.": "Už len krok. V e-maile nájdeš odkaz na potvrdenie účtu.", "If that email has an account, a reset link is on its way.": "Ak s týmto e-mailom existuje účet, odkaz na obnovenie je na ceste.", "Password updated": "Heslo zmenené", "Saved.": "Uložené.", ", has an entry": ", má záznam", "Your monthly profits will appear here.": "Tu sa zobrazia tvoje mesačné zisky.", "Language": "Jazyk", "Show the site in": "Zobraziť stránku v jazyku", "Compoundify: track your balance month by month": "Compoundify: sleduj svoj zostatok mesiac po mesiaci"};
+const SK={"Compoundify, replay logo animation": "Compoundify, prehrať animáciu loga", "Replay": "Prehrať znova", "Overview": "Prehľad", "Monthly profit": "Mesačný zisk", "Add a month": "Pridať mesiac", "Growth": "Rast", "Settings": "Nastavenia", "Loading your data…": "Načítavam tvoje údaje…", "Sign in": "Prihlásiť sa", "How much money are you starting with?": "S akou sumou začínaš?", "Enter what you have today. Each month you add your profit, and it builds on this amount.": "Zadaj, koľko máš dnes. Každý mesiac pridáš svoj zisk a ten sa pripočíta k tejto sume.", "Starting amount": "Počiatočná suma", "e.g. 5000": "napr. 5000", "Currency": "Mena", "Start tracking": "Začať sledovať", "Cancel": "Zrušiť", "Your balance": "Tvoj zostatok", "Add your first month to get started.": "Začni pridaním prvého mesiaca.", "Starting amount:": "Počiatočná suma:", "· Change": "· Zmeniť", "Total profit so far": "Celkový zisk doteraz", "Average month": "Priemerný mesiac", "Best month": "Najlepší mesiac", "Growth earned": "Získaný rast", "Months tracked": "Sledované mesiace", "Balance over time": "Zostatok v čase", "Profit by month": "Zisk podľa mesiacov", "Each month's profit is added to your balance. A loss, in pink, comes off it.": "Zisk každého mesiaca sa pripočíta k zostatku. Strata, zobrazená ružovou, sa od neho odpočíta.", "Month": "Mesiac", "Choose a month": "Vyber mesiac", "Previous year": "Predchádzajúci rok", "Next year": "Nasledujúci rok", "This month": "Tento mesiac", "Enter profit as": "Zadať zisk ako", "% of balance": "% zo zostatku", "Amount": "Suma", "Profit": "Zisk", "e.g. 1200": "napr. 1200", "Profit as a percentage of your balance": "Zisk ako percento z tvojho zostatku", "Profit percentage slider": "Posuvník percenta zisku", "Profit percentage": "Percento zisku", "Balance after": "Zostatok potom", "Save month": "Uložiť mesiac", "Cancel edit": "Zrušiť úpravu", "Had a loss? Slide below zero or type a minus, like -2%. The percentage is worked out from your balance at the start of that month.": "Prišla strata? Posuň posuvník pod nulu alebo napíš mínus, napríklad -2%. Percento sa počíta zo zostatku na začiatku daného mesiaca.", "History": "História", "Balance": "Zostatok", "No months yet. Your history will show up here.": "Zatiaľ žiadne mesiace. Tu sa zobrazí tvoja história.", "Where your balance could go": "Kam sa môže dostať tvoj zostatok", "Look ahead": "Pozrieť dopredu", "5 years": "5 rokov", "10 years": "10 rokov", "20 years": "20 rokov", "30 years": "30 rokov", "Profit per month": "Zisk za mesiac", "An illustration only: real returns go up and down and aren't guaranteed.": "Iba ilustrácia: skutočné výnosy kolíšu a nie sú zaručené.", "Your balance in 10 years": "Tvoj zostatok o 10 rokov", "Your money and profits": "Tvoje peniaze a zisky", "← Back to your balance": "← Späť na zostatok", "Your account": "Tvoj účet", "You're not signed in. Your numbers are saved in this browser only.": "Momentálne bez prihlásenia. Tvoje čísla sú uložené iba v tomto prehliadači.", "Sign in or create an account": "Prihlásiť sa alebo vytvoriť účet", "Your name": "Tvoje meno", "Name in the welcome greeting": "Meno v uvítacom pozdrave", "Uses the name on your account if left empty": "Ak necháš prázdne, použije sa meno z tvojho účtu", "Entering profit": "Zadávanie zisku", "Each month's profit is entered with a slider as a percentage of your balance. Turn this on to also be able to type a fixed amount instead.": "Zisk každého mesiaca sa zadáva posuvníkom ako percento z tvojho zostatku. Zapni toto, ak chceš môcť namiesto toho zadať aj pevnú sumu.", "Allow entering an amount": "Povoliť zadanie sumy", "Show amounts in": "Zobrazovať sumy v", "This only changes the symbol and formatting. Your numbers stay the same.": "Mení sa iba symbol a formát. Tvoje čísla zostanú rovnaké.", "Colors": "Farby", "Page colors": "Farby stránky", "Yearly return": "Ročný výnos", "Optional. If your money earns interest or investment returns, turn this on and the page adds that growth to your balance every month and shows where it could go.": "Voliteľné. Ak ti peniaze prinášajú úroky alebo výnosy z investícií, zapni toto a stránka každý mesiac pripočíta tento rast k zostatku a ukáže, kam sa môže dostať.", "Use a yearly return": "Použiť ročný výnos", "Yearly return (%)": "Ročný výnos (%)", "You started with": "Tvoja počiatočná suma je", "Change starting amount": "Zmeniť počiatočnú sumu", "Your changes take effect when you press Apply.": "Zmeny sa prejavia po stlačení tlačidla Použiť.", "Apply": "Použiť", "Compoundify · track your balance, month by month": "Compoundify · sleduj svoj zostatok mesiac po mesiaci", "Your data is private to you.": "Tvoje údaje vidíš iba ty.", "Sign in to keep your numbers safe and see them on any device.": "Prihlás sa a tvoje čísla budú v bezpečí a dostupné na akomkoľvek zariadení.", "Email": "E-mail", "Password": "Heslo", "Not now": "Teraz nie", "New here? Create an account": "Prvýkrát tu? Vytvor si účet", "Forgot password?": "Zabudnuté heslo?", "Undo": "Späť", "Deep navy": "Tmavomodrá", "Forest": "Les", "Night plum": "Nočná slivka", "Clean light": "Čistá svetlá", "Warm sand": "Teplý piesok", "Miami Dusk": "Súmrak v Miami", "Welcome back": "Vitaj späť", "Welcome to Compoundify": "Vitaj v Compoundify", "Your starting amount. Add your first month below to build on it.": "Tvoja počiatočná suma. Nižšie pridaj prvý mesiac a stavaj na nej.", "Edit": "Upraviť", "Delete": "Odstrániť", "Start": "Štart", "Edit ": "Upraviť ", "Your balance over time will be drawn here": "Tu sa vykreslí vývoj tvojho zostatku", "That setting did not save. Please try again.": "Toto nastavenie sa neuložilo. Skús to znova.", "Saved to your account. Only you can see your numbers.": "Uložené v tvojom účte. Tvoje čísla vidíš iba ty.", "Saved in this browser only. Sign in to keep it safe across devices.": "Uložené iba v tomto prehliadači. Prihlás sa a budú v bezpečí na všetkých zariadeniach.", "Saved in this browser only.": "Uložené iba v tomto prehliadači.", "Saved in this browser": "Uložené v tomto prehliadači", "Saved to your account": "Uložené v tvojom účte", "Your numbers from this browser are now saved to your account": "Tvoje čísla z tohto prehliadača sú teraz uložené v tvojom účte", "Couldn't reach your account. Saving in this browser for now.": "Nepodarilo sa spojiť s tvojím účtom. Zatiaľ ukladám v tomto prehliadači.", "Account": "Účet", "Sign out": "Odhlásiť sa", "Create your account": "Vytvor si účet", "It's free, and your numbers stay private to you. Anything you've already entered in this browser comes with you.": "Je to zadarmo a tvoje čísla vidíš iba ty. Všetko, čo je už zadané v tomto prehliadači, sa prenesie do účtu.", "Create account": "Vytvoriť účet", "Reset your password": "Obnovenie hesla", "Enter your email and we'll send you a link to choose a new password.": "Zadaj svoj e-mail a pošleme ti odkaz na nastavenie nového hesla.", "Send reset link": "Poslať odkaz", "Choose a new password": "Zvoľ nové heslo", "Enter a new password for your account.": "Zadaj nové heslo pre svoj účet.", "Save password": "Uložiť heslo", "Already have an account? Sign in": "Už máš účet? Prihlás sa", "That email and password don't match. Try again, or reset your password.": "E-mail a heslo sa nezhodujú. Skús to znova alebo si obnov heslo.", "Please confirm your email first. Check your inbox for the link.": "Najprv potvrď svoj e-mail. Odkaz nájdeš v schránke.", "That email already has an account. Try signing in.": "S týmto e-mailom už účet existuje. Skús sa prihlásiť.", "Too many tries. Please wait a minute and try again.": "Príliš veľa pokusov. Počkaj chvíľu a skús to znova.", "Something went wrong. Please try again.": "Niečo sa pokazilo. Skús to znova.", "That did not save. ": "Neuložilo sa to. ", "Your access to this page is view-only.": "K tejto stránke máš prístup iba na čítanie.", "Please try again.": "Skús to znova.", "Pick a month and enter your profit for it.": "Vyber mesiac a zadaj zaň zisk.", "Save changes": "Uložiť zmeny", "Enter your starting amount (0 is fine).": "Zadaj počiatočnú sumu (0 je v poriadku).", "You're set. Add your first month below.": "Hotovo. Nižšie pridaj prvý mesiac.", "Starting amount saved": "Počiatočná suma uložená", "That did not save. Please try again.": "Neuložilo sa to. Skús to znova.", "Change your starting amount": "Zmeň počiatočnú sumu", "Everything on the page is worked out again from the new amount.": "Všetko na stránke sa prepočíta z novej sumy.", "You have changes that aren't applied yet.": "Máš zmeny, ktoré ešte nie sú použité.", "Settings applied": "Nastavenia použité", "Signed out": "Odhlásené", "That didn't work. Please try again.": "Nepodarilo sa. Skús to znova.", "Enter your email address.": "Zadaj svoju e-mailovú adresu.", "Passwords need at least 8 characters.": "Heslo musí mať aspoň 8 znakov.", "Signed in": "Prihlásené", "Account created": "Účet vytvorený", "Almost done. Check your email for a link to confirm your account.": "Už len krok. V e-maile nájdeš odkaz na potvrdenie účtu.", "If that email has an account, a reset link is on its way.": "Ak s týmto e-mailom existuje účet, odkaz na obnovenie je na ceste.", "Password updated": "Heslo zmenené", "Saved.": "Uložené.", ", has an entry": ", má záznam", "Your monthly profits will appear here.": "Tu sa zobrazia tvoje mesačné zisky.", "Language": "Jazyk", "Show the site in": "Zobraziť stránku v jazyku", "Compoundify: track your balance month by month": "Compoundify: sleduj svoj zostatok mesiac po mesiaci", "Delete my account": "Odstrániť môj účet", "Delete your account?": "Odstrániť účet?", "This permanently deletes your account and all the numbers saved in it. It can't be undone.": "Natrvalo sa odstráni tvoj účet a všetky čísla v ňom uložené. Nedá sa to vrátiť späť.", "Delete forever": "Odstrániť natrvalo", "Keep my account": "Ponechať účet", "Your account and all your numbers were deleted.": "Tvoj účet a všetky tvoje čísla boli odstránené.", "Compoundify is a tracking tool, not financial advice. Projections are illustrations only.": "Compoundify je nástroj na sledovanie, nie finančné poradenstvo. Prognózy sú iba ilustračné.", "Privacy policy": "Ochrana osobných údajov", "· © 2026 Compoundify": "· © 2026 Compoundify"};
 const T=s=>LANG==='sk'&&SK[s]!=null?SK[s]:s;
 function trDom(root){if(LANG!=='sk')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('svg,script,style')?2:1});let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t&&SK[t]!=null)n.nodeValue=n.nodeValue.replace(t,SK[t])}for(const e of root.querySelectorAll('[placeholder],[aria-label],[title]'))for(const a of['placeholder','aria-label','title']){const v=e.getAttribute(a);if(v&&SK[v]!=null)e.setAttribute(a,SK[v])}}
 document.documentElement.lang=LANG;document.title=T(document.title);trDom(document.body);
@@ -430,10 +516,10 @@ async function welcome(){
 }
 function applyPal(k){if(k==='vice')k='dusk';if(!PALS.some(p=>p[0]===k))k='navy';document.documentElement.dataset.pal=k;const e=$('pal-'+k);if(e)e.checked=true;try{localStorage.setItem(PK,k)}catch(x){}}
 try{applyPal(localStorage.getItem(PK)||'navy')}catch(x){applyPal('navy')}
-function route(){const o=location.hash==='#options';
+function route(){const o=location.hash==='#options',pv=location.hash==='#privacy';$('privv').hidden=!pv;
   if(o&&!draft){draft={...st.settings};syncForm();syncOpts()}
   if(!o&&draft){if((draft.palette||'navy')!==(st.settings.palette||'navy'))applyPal(st.settings.palette||'navy');draft=null;syncForm()}
- $('optv').hidden=!o;$('mainv').hidden=o;if(o)scrollTo(0,0);else if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}draw()}
+ $('optv').hidden=!o;$('mainv').hidden=o||pv;if(o||pv)scrollTo(0,0);else if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}draw()}
 addEventListener('hashchange',route);
 const LK='compoundify.v1';
 let st={settings:{start:0,currency:'USD'},months:{}};
@@ -656,7 +742,7 @@ let sbc=null,sbLoad=null,acct=null,aMode='in';
 function supa(){
   const c=window.COMPOUNDIFY_CONFIG||{};
   if(!c.supabaseUrl||!c.supabaseKey)return Promise.resolve(null);
-  if(!sbLoad)sbLoad=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm').then(m=>sbc=m.createClient(c.supabaseUrl,c.supabaseKey)).catch(()=>null);
+  if(!sbLoad)sbLoad=new Promise((ok,no)=>{const e=document.createElement('script');e.src='vendor/supabase-2.120.1.js';e.onload=ok;e.onerror=no;document.head.append(e)}).then(()=>sbc=window.supabase.createClient(c.supabaseUrl,c.supabaseKey)).catch(()=>null);
   return sbLoad;
 }
 async function acctName(){const s=await supa();if(!s)return'';const{data}=await s.auth.getSession();const u=data?.session?.user;return u?.user_metadata?.name||''}
@@ -699,7 +785,7 @@ function acctUI(){
   $('acctb').hidden=!has;$('acctcard').hidden=!has;
   $('acctb').textContent=on?T('Account'):T('Sign in');
   $('acctline').textContent=on?LANG==='sk'?`Prihlásený účet: ${acct.email}. Tvoje čísla sú uložené v účte a vidíš ich iba ty.`:`Signed in as ${acct.email}. Your numbers are saved to your account and only you can see them.`:T('You\'re not signed in. Your numbers are saved in this browser only.');
-  $('acctgo').textContent=on?T('Sign out'):T('Sign in or create an account');
+  $('acctgo').textContent=on?T('Sign out'):T('Sign in or create an account');$('delgo').hidden=!on;
 }
 const AUTH={in:['Sign in',T('Sign in to keep your numbers safe and see them on any device.'),T('Sign in')],up:['Create your account',T('It\'s free, and your numbers stay private to you. Anything you\'ve already entered in this browser comes with you.'),T('Create account')],forgot:['Reset your password',T('Enter your email and we\'ll send you a link to choose a new password.'),T('Send reset link')],reset:['Choose a new password',T('Enter a new password for your account.'),T('Save password')]};
 function openAuth(m){
@@ -864,6 +950,18 @@ $('chg2').addEventListener('click',()=>{location.hash='overview';$('chg').click(
 $('acctb').addEventListener('click',()=>{if(mode==='db'&&acct)location.hash='options';else openAuth('in')});
 $('acctgo').addEventListener('click',async()=>{if(mode==='db'&&acct){try{await sbc.auth.signOut();location.hash='overview';toast('Signed out')}catch(x){toast('That didn\'t work. Please try again.')}}else openAuth('in')});
 $('aclose').addEventListener('click',()=>$('auth').close());
+$('delgo').addEventListener('click',()=>{$('delmsg').textContent='';$('delq').showModal();$('delno').focus()});
+$('delno').addEventListener('click',()=>$('delq').close());
+$('delyes').addEventListener('click',async()=>{
+  if(!sbc||!acct)return;$('delyes').disabled=true;$('delmsg').textContent='';
+  try{
+    const{error}=await sbc.rpc('delete_my_account');if(error)throw error;
+    try{localStorage.removeItem(LK)}catch(x){}
+    st={settings:{start:0,currency:'USD'},months:{}};
+    await sbc.auth.signOut({scope:'local'}).catch(()=>{});
+    $('delq').close();location.hash='overview';toast(T('Your account and all your numbers were deleted.'));
+  }catch(x){console.error(x);$('delmsg').textContent=T('That didn\'t work. Please try again.')}finally{$('delyes').disabled=false}
+});
 $('aswap').addEventListener('click',()=>openAuth(aMode==='up'?'in':'up'));
 $('aforgot').addEventListener('click',()=>openAuth('forgot'));
 $('af').addEventListener('submit',async e=>{
