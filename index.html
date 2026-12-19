@@ -330,6 +330,10 @@ footer{color:var(--mute);font-size:14px}
     <a href="#overview" style="color:var(--sky);text-decoration:none;display:inline-flex;min-height:44px;align-items:center">← Back to your balance</a>
     <h1>Settings</h1>
     <div class="optg">
+      <div class="card">
+        <h2>Language</h2>
+        <label for="lang">Show the site in<select id="lang"><option value="en">English</option><option value="sk">Slovenčina</option></select></label>
+      </div>
       <div class="card" id="acctcard">
         <h2>Your account</h2>
         <p style="margin:0" id="acctline">You're not signed in. Your numbers are saved in this browser only.</p>
@@ -397,19 +401,26 @@ footer{color:var(--mute);font-size:14px}
 <script>
 {
 const $=id=>document.getElementById(id);
+const LANG=(()=>{try{const v=localStorage.getItem('compoundify.lang');if(v==='sk'||v==='en')return v}catch(x){}return /^sk\b/i.test(navigator.language||'')?'sk':'en'})();
+const LOC=LANG==='sk'?'sk-SK':undefined;
+const SK={"Compoundify, replay logo animation": "Compoundify, prehrať animáciu loga", "Replay": "Prehrať znova", "Overview": "Prehľad", "Monthly profit": "Mesačný zisk", "Add a month": "Pridať mesiac", "Growth": "Rast", "Settings": "Nastavenia", "Loading your data…": "Načítavam tvoje údaje…", "Sign in": "Prihlásiť sa", "How much money are you starting with?": "S akou sumou začínaš?", "Enter what you have today. Each month you add your profit, and it builds on this amount.": "Zadaj, koľko máš dnes. Každý mesiac pridáš svoj zisk a ten sa pripočíta k tejto sume.", "Starting amount": "Počiatočná suma", "e.g. 5000": "napr. 5000", "Currency": "Mena", "Start tracking": "Začať sledovať", "Cancel": "Zrušiť", "Your balance": "Tvoj zostatok", "Add your first month to get started.": "Začni pridaním prvého mesiaca.", "Starting amount:": "Počiatočná suma:", "· Change": "· Zmeniť", "Total profit so far": "Celkový zisk doteraz", "Average month": "Priemerný mesiac", "Best month": "Najlepší mesiac", "Growth earned": "Získaný rast", "Months tracked": "Sledované mesiace", "Balance over time": "Zostatok v čase", "Profit by month": "Zisk podľa mesiacov", "Each month's profit is added to your balance. A loss, in pink, comes off it.": "Zisk každého mesiaca sa pripočíta k zostatku. Strata, zobrazená ružovou, sa od neho odpočíta.", "Month": "Mesiac", "Choose a month": "Vyber mesiac", "Previous year": "Predchádzajúci rok", "Next year": "Nasledujúci rok", "This month": "Tento mesiac", "Enter profit as": "Zadať zisk ako", "% of balance": "% zo zostatku", "Amount": "Suma", "Profit": "Zisk", "e.g. 1200": "napr. 1200", "Profit as a percentage of your balance": "Zisk ako percento z tvojho zostatku", "Profit percentage slider": "Posuvník percenta zisku", "Profit percentage": "Percento zisku", "Balance after": "Zostatok potom", "Save month": "Uložiť mesiac", "Cancel edit": "Zrušiť úpravu", "Had a loss? Slide below zero or type a minus, like -2%. The percentage is worked out from your balance at the start of that month.": "Prišla strata? Posuň posuvník pod nulu alebo napíš mínus, napríklad -2%. Percento sa počíta zo zostatku na začiatku daného mesiaca.", "History": "História", "Balance": "Zostatok", "No months yet. Your history will show up here.": "Zatiaľ žiadne mesiace. Tu sa zobrazí tvoja história.", "Where your balance could go": "Kam sa môže dostať tvoj zostatok", "Look ahead": "Pozrieť dopredu", "5 years": "5 rokov", "10 years": "10 rokov", "20 years": "20 rokov", "30 years": "30 rokov", "Profit per month": "Zisk za mesiac", "An illustration only: real returns go up and down and aren't guaranteed.": "Iba ilustrácia: skutočné výnosy kolíšu a nie sú zaručené.", "Your balance in 10 years": "Tvoj zostatok o 10 rokov", "Your money and profits": "Tvoje peniaze a zisky", "← Back to your balance": "← Späť na zostatok", "Your account": "Tvoj účet", "You're not signed in. Your numbers are saved in this browser only.": "Momentálne bez prihlásenia. Tvoje čísla sú uložené iba v tomto prehliadači.", "Sign in or create an account": "Prihlásiť sa alebo vytvoriť účet", "Your name": "Tvoje meno", "Name in the welcome greeting": "Meno v uvítacom pozdrave", "Uses the name on your account if left empty": "Ak necháš prázdne, použije sa meno z tvojho účtu", "Entering profit": "Zadávanie zisku", "Each month's profit is entered with a slider as a percentage of your balance. Turn this on to also be able to type a fixed amount instead.": "Zisk každého mesiaca sa zadáva posuvníkom ako percento z tvojho zostatku. Zapni toto, ak chceš môcť namiesto toho zadať aj pevnú sumu.", "Allow entering an amount": "Povoliť zadanie sumy", "Show amounts in": "Zobrazovať sumy v", "This only changes the symbol and formatting. Your numbers stay the same.": "Mení sa iba symbol a formát. Tvoje čísla zostanú rovnaké.", "Colors": "Farby", "Page colors": "Farby stránky", "Yearly return": "Ročný výnos", "Optional. If your money earns interest or investment returns, turn this on and the page adds that growth to your balance every month and shows where it could go.": "Voliteľné. Ak ti peniaze prinášajú úroky alebo výnosy z investícií, zapni toto a stránka každý mesiac pripočíta tento rast k zostatku a ukáže, kam sa môže dostať.", "Use a yearly return": "Použiť ročný výnos", "Yearly return (%)": "Ročný výnos (%)", "You started with": "Tvoja počiatočná suma je", "Change starting amount": "Zmeniť počiatočnú sumu", "Your changes take effect when you press Apply.": "Zmeny sa prejavia po stlačení tlačidla Použiť.", "Apply": "Použiť", "Compoundify · track your balance, month by month": "Compoundify · sleduj svoj zostatok mesiac po mesiaci", "Your data is private to you.": "Tvoje údaje vidíš iba ty.", "Sign in to keep your numbers safe and see them on any device.": "Prihlás sa a tvoje čísla budú v bezpečí a dostupné na akomkoľvek zariadení.", "Email": "E-mail", "Password": "Heslo", "Not now": "Teraz nie", "New here? Create an account": "Prvýkrát tu? Vytvor si účet", "Forgot password?": "Zabudnuté heslo?", "Undo": "Späť", "Deep navy": "Tmavomodrá", "Forest": "Les", "Night plum": "Nočná slivka", "Clean light": "Čistá svetlá", "Warm sand": "Teplý piesok", "Miami Dusk": "Súmrak v Miami", "Welcome back": "Vitaj späť", "Welcome to Compoundify": "Vitaj v Compoundify", "Your starting amount. Add your first month below to build on it.": "Tvoja počiatočná suma. Nižšie pridaj prvý mesiac a stavaj na nej.", "Edit": "Upraviť", "Delete": "Odstrániť", "Start": "Štart", "Edit ": "Upraviť ", "Your balance over time will be drawn here": "Tu sa vykreslí vývoj tvojho zostatku", "That setting did not save. Please try again.": "Toto nastavenie sa neuložilo. Skús to znova.", "Saved to your account. Only you can see your numbers.": "Uložené v tvojom účte. Tvoje čísla vidíš iba ty.", "Saved in this browser only. Sign in to keep it safe across devices.": "Uložené iba v tomto prehliadači. Prihlás sa a budú v bezpečí na všetkých zariadeniach.", "Saved in this browser only.": "Uložené iba v tomto prehliadači.", "Saved in this browser": "Uložené v tomto prehliadači", "Saved to your account": "Uložené v tvojom účte", "Your numbers from this browser are now saved to your account": "Tvoje čísla z tohto prehliadača sú teraz uložené v tvojom účte", "Couldn't reach your account. Saving in this browser for now.": "Nepodarilo sa spojiť s tvojím účtom. Zatiaľ ukladám v tomto prehliadači.", "Account": "Účet", "Sign out": "Odhlásiť sa", "Create your account": "Vytvor si účet", "It's free, and your numbers stay private to you. Anything you've already entered in this browser comes with you.": "Je to zadarmo a tvoje čísla vidíš iba ty. Všetko, čo je už zadané v tomto prehliadači, sa prenesie do účtu.", "Create account": "Vytvoriť účet", "Reset your password": "Obnovenie hesla", "Enter your email and we'll send you a link to choose a new password.": "Zadaj svoj e-mail a pošleme ti odkaz na nastavenie nového hesla.", "Send reset link": "Poslať odkaz", "Choose a new password": "Zvoľ nové heslo", "Enter a new password for your account.": "Zadaj nové heslo pre svoj účet.", "Save password": "Uložiť heslo", "Already have an account? Sign in": "Už máš účet? Prihlás sa", "That email and password don't match. Try again, or reset your password.": "E-mail a heslo sa nezhodujú. Skús to znova alebo si obnov heslo.", "Please confirm your email first. Check your inbox for the link.": "Najprv potvrď svoj e-mail. Odkaz nájdeš v schránke.", "That email already has an account. Try signing in.": "S týmto e-mailom už účet existuje. Skús sa prihlásiť.", "Too many tries. Please wait a minute and try again.": "Príliš veľa pokusov. Počkaj chvíľu a skús to znova.", "Something went wrong. Please try again.": "Niečo sa pokazilo. Skús to znova.", "That did not save. ": "Neuložilo sa to. ", "Your access to this page is view-only.": "K tejto stránke máš prístup iba na čítanie.", "Please try again.": "Skús to znova.", "Pick a month and enter your profit for it.": "Vyber mesiac a zadaj zaň zisk.", "Save changes": "Uložiť zmeny", "Enter your starting amount (0 is fine).": "Zadaj počiatočnú sumu (0 je v poriadku).", "You're set. Add your first month below.": "Hotovo. Nižšie pridaj prvý mesiac.", "Starting amount saved": "Počiatočná suma uložená", "That did not save. Please try again.": "Neuložilo sa to. Skús to znova.", "Change your starting amount": "Zmeň počiatočnú sumu", "Everything on the page is worked out again from the new amount.": "Všetko na stránke sa prepočíta z novej sumy.", "You have changes that aren't applied yet.": "Máš zmeny, ktoré ešte nie sú použité.", "Settings applied": "Nastavenia použité", "Signed out": "Odhlásené", "That didn't work. Please try again.": "Nepodarilo sa. Skús to znova.", "Enter your email address.": "Zadaj svoju e-mailovú adresu.", "Passwords need at least 8 characters.": "Heslo musí mať aspoň 8 znakov.", "Signed in": "Prihlásené", "Account created": "Účet vytvorený", "Almost done. Check your email for a link to confirm your account.": "Už len krok. V e-maile nájdeš odkaz na potvrdenie účtu.", "If that email has an account, a reset link is on its way.": "Ak s týmto e-mailom existuje účet, odkaz na obnovenie je na ceste.", "Password updated": "Heslo zmenené", "Saved.": "Uložené.", ", has an entry": ", má záznam", "Your monthly profits will appear here.": "Tu sa zobrazia tvoje mesačné zisky.", "Language": "Jazyk", "Show the site in": "Zobraziť stránku v jazyku", "Compoundify: track your balance month by month": "Compoundify: sleduj svoj zostatok mesiac po mesiaci"};
+const T=s=>LANG==='sk'&&SK[s]!=null?SK[s]:s;
+function trDom(root){if(LANG!=='sk')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('svg,script,style')?2:1});let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t&&SK[t]!=null)n.nodeValue=n.nodeValue.replace(t,SK[t])}for(const e of root.querySelectorAll('[placeholder],[aria-label],[title]'))for(const a of['placeholder','aria-label','title']){const v=e.getAttribute(a);if(v&&SK[v]!=null)e.setAttribute(a,SK[v])}}
+document.documentElement.lang=LANG;document.title=T(document.title);trDom(document.body);
+$('lang').value=LANG;
 const CURS=['USD','EUR','GBP','CAD','AUD','CHF','JPY','CZK','PLN','SEK','NOK','DKK','INR','BRL','MXN','ZAR'];
 $('cur').innerHTML=$('scur').innerHTML=CURS.map(c=>`<option value="${c}">${c}</option>`).join('');
-const PALS=[['navy','Deep navy',['#0a2540','#8fd3ff','#ff5c8a']],['forest','Forest',['#0d2b1f','#7ee0a8','#ffc857']],['plum','Night plum',['#1a0f1f','#c7b3ff','#ff8fa3']],['light','Clean light',['#ffffff','#1769c2','#d81b60']],['sand','Warm sand',['#fbf7f0','#0f6e6e','#d9480f']],['dusk','Miami Dusk',['#160a2b','#3fe6d4','#ff4fa3','#ff8a3d']]];
+const PALS=[['navy',T('Deep navy'),['#0a2540','#8fd3ff','#ff5c8a']],['forest',T('Forest'),['#0d2b1f','#7ee0a8','#ffc857']],['plum',T('Night plum'),['#1a0f1f','#c7b3ff','#ff8fa3']],['light',T('Clean light'),['#ffffff','#1769c2','#d81b60']],['sand',T('Warm sand'),['#fbf7f0','#0f6e6e','#d9480f']],['dusk',T('Miami Dusk'),['#160a2b','#3fe6d4','#ff4fa3','#ff8a3d']]];
 $('pals').innerHTML=PALS.map(([k,n,c])=>`<label><input type="radio" name="pal" id="pal-${k}" value="${k}"><span><div class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</div>${n}</span></label>`).join('');
-const PK='compoundify.pal',NK='compoundify.nick',SK='compoundify.seen';
+const PK='compoundify.pal',NK='compoundify.nick',SEENK='compoundify.seen';
 async function welcome(){
   const w=$('welcome');
   setTimeout(()=>{document.documentElement.classList.remove('intro');$('mark').classList.remove('rise');w.remove()},9000);
   let back=false,name='';
-  try{back=!!localStorage.getItem(SK);localStorage.setItem(SK,'1');name=localStorage.getItem(NK)||''}catch(x){}
+  try{back=!!localStorage.getItem(SEENK);localStorage.setItem(SEENK,'1');name=localStorage.getItem(NK)||''}catch(x){}
   if(!name){try{name=await Promise.race([acctName(),new Promise(r=>setTimeout(()=>r(''),1500))])}catch(x){}}
   name=String(name||'').trim().split(/\s+/)[0]||'';
-  const words=(back?'Welcome back':'Welcome to Compoundify').split(' ');
+  const words=(back?T('Welcome back'):T('Welcome to Compoundify')).split(' ');
   const wl=$('wl');wl.textContent='';
   const add=(t,i,cls)=>{const sp=document.createElement('span');sp.textContent=t;sp.style.setProperty('--i',i);if(cls)sp.className=cls;wl.append(sp,' ')};
   words.forEach((t,i)=>add(i===words.length-1&&name?t+',':t,i));
@@ -430,9 +441,9 @@ let draft=null,mode='loading',db=null,uid=null,editing=null,undoFn=null,toastT=n
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
-const fmt=(v,short)=>{const d=short||Number.isInteger(Math.round(v*100)/100)?0:2;try{return new Intl.NumberFormat(undefined,{style:'currency',currency:st.settings.currency||'USD',minimumFractionDigits:d,maximumFractionDigits:d,notation:short&&Math.abs(v)>=1e5?'compact':'standard'}).format(v)}catch(e){return v.toFixed(d)}};
+const fmt=(v,short)=>{const d=short||Number.isInteger(Math.round(v*100)/100)?0:2;try{return new Intl.NumberFormat(LOC,{style:'currency',currency:st.settings.currency||'USD',minimumFractionDigits:d,maximumFractionDigits:d,notation:short&&Math.abs(v)>=1e5?'compact':'standard'}).format(v)}catch(e){return v.toFixed(d)}};
 const signed=v=>(v>0?'+':'')+fmt(v);
-const mname=(m,long)=>{const [y,mo]=m.split('-').map(Number);return new Date(y,mo-1,1).toLocaleDateString(undefined,long?{month:'long',year:'numeric'}:{month:'short',year:'2-digit'})};
+const mname=(m,long)=>{const [y,mo]=m.split('-').map(Number);if(LANG==='sk'&&!long)return new Date(y,mo-1,1).toLocaleDateString(LOC,{month:'short'}).replace('.','')+' '+String(y).slice(2);return new Date(y,mo-1,1).toLocaleDateString(LOC,long?{month:'long',year:'numeric'}:{month:'short',year:'2-digit'})};
 const thisMonth=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const validM=m=>/^\d{4}-\d{2}$/.test(m);
 const mIdx=m=>{const [y,mo]=m.split('-').map(Number);return y*12+mo-1};
@@ -470,8 +481,8 @@ function render(){
     $('balnote').textContent='';
     const s=document.createElement('span');s.className=last.profit>=0?'up':'down';s.textContent=signed(last.profit);
     const tot=(last.bal-start);
-    $('balnote').append(s,document.createTextNode(` in ${mname(last.month,true)} · ${signed(tot)} since you started`));
-  }else $('balnote').textContent='Your starting amount. Add your first month below to build on it.';
+    $('balnote').append(s,document.createTextNode(LANG==='sk'?` (${mname(last.month,true)}) · ${signed(tot)} od začiatku`:` in ${mname(last.month,true)} · ${signed(tot)} since you started`));
+  }else $('balnote').textContent=T('Your starting amount. Add your first month below to build on it.');
   const tp=r.reduce((a,x)=>a+x.profit,0);
   $('tprofit').textContent=r.length?signed(tp):'–';
   $('avg').textContent=r.length?fmt(tp/r.length):'–';
@@ -482,7 +493,7 @@ function render(){
   $('grownf').hidden=!on;$('monthsf').hidden=on;
   $('grow').hidden=!on;$('growlink').hidden=!on;$('ratebox').hidden=!(draft?draft.growOn===true:on);
   $('startv2').textContent=fmt(start);
-  $('gnote').innerHTML='';$('gnote').append(`Growing at ${+num(st.settings.rate??5).toFixed(2)}% a year, with your usual monthly profit added. You can change the yearly return in `);{const a=document.createElement('a');a.href='#options';a.style.color='var(--sky)';a.textContent='Settings';$('gnote').append(a,'.')}
+  $('gnote').innerHTML='';$('gnote').append(LANG==='sk'?`Rast ${+num(st.settings.rate??5).toFixed(2)}% ročne, s pripočítaným tvojím bežným mesačným ziskom. Ročný výnos môžeš zmeniť v `:`Growing at ${+num(st.settings.rate??5).toFixed(2)}% a year, with your usual monthly profit added. You can change the yearly return in `);{const a=document.createElement('a');a.href='#options';a.style.color='var(--sky)';a.textContent=LANG==='sk'?'Nastaveniach':T('Settings');$('gnote').append(a,'.')}
   bars(r);table(r,on);draw();preview();if(on)project(r);
 }
 
@@ -492,14 +503,14 @@ function barTip(b){
   const x=barRows[+b.dataset.i];if(!x)return;
   document.querySelectorAll('.bar.on').forEach(o=>o!==b&&o.classList.remove('on'));b.classList.add('on');
   const nodes=[el('div','t1',mname(x.month,true)),el('b',x.profit<0?'gn':'',signed(x.profit))];
-  if(x.pct!=null)nodes.push(el('div',x.profit<0?'gn':'gp',`${pctTxt(x.pct)} of your balance`));
-  nodes.push(el('div','t1',`Balance after: ${fmt(x.bal)}`));
+  if(x.pct!=null)nodes.push(el('div',x.profit<0?'gn':'gp',LANG==='sk'?`${pctTxt(x.pct)} zo zostatku`:`${pctTxt(x.pct)} of your balance`));
+  nodes.push(el('div','t1',(LANG==='sk'?'Zostatok potom: ':'Balance after: ')+fmt(x.bal)));
   const r=b.getBoundingClientRect();tipShow(nodes,r.left+r.width/2,r.top+r.height*.4);
 }
 function bars(r){
   const show=r.slice(-24),max=Math.max(1,...show.map(x=>Math.abs(x.profit)));
-  if(!show.length){$('ptitle').textContent='Profit by month';$('bars').innerHTML='<div class="empty" style="align-self:center">Your monthly profits will appear here.</div>';$('mlab').innerHTML='';return}
-  $('ptitle').textContent=show.length>1?`Profit by month, last ${show.length} months`:'Profit by month';
+  if(!show.length){$('ptitle').textContent=T('Profit by month');$('bars').innerHTML='<div class="empty" style="align-self:center">Your monthly profits will appear here.</div>';$('mlab').innerHTML='';return}
+  $('ptitle').textContent=show.length>1?(LANG==='sk'?`Zisk podľa mesiacov, ${show.length<5?'posledné':'posledných'} ${show.length} ${show.length<5?'mesiace':'mesiacov'}`:`Profit by month, last ${show.length} months`):T('Profit by month');
   barRows=show;
   $('bars').innerHTML=show.map((x,i)=>{
     const h=Math.abs(x.profit)/max*100;
@@ -509,17 +520,17 @@ function bars(r){
 }
 
 function table(r,on){
-  $('th').innerHTML=`<tr><th>Month</th><th>Profit</th>${on?'<th>Growth</th>':''}<th>Balance</th><th></th></tr>`;
+  $('th').innerHTML=`<tr><th>${T('Month')}</th><th>${T('Profit')}</th>${on?`<th>${T('Growth')}</th>`:''}<th>${T('Balance')}</th><th></th></tr>`;
   $('empty').hidden=!!r.length;$('tbl').hidden=!r.length;
-  $('tb').innerHTML=r.slice().reverse().map(x=>`<tr><td>${esc(mname(x.month,true))}</td><td class="${x.profit<0?'down':'up'}">${esc(signed(x.profit))}${x.pct==null?'':` <span class="note">(${esc((x.pct>0?'+':'')+(+x.pct.toFixed(2))+'%')})</span>`}</td>${on?`<td class="pink">${esc(fmt(x.growth))}</td>`:''}<td>${esc(fmt(x.bal))}</td><td><button class="ghost" data-e="${esc(x.month)}">Edit</button> <button class="ghost" data-d="${esc(x.month)}">Delete</button></td></tr>`).join('');
+  $('tb').innerHTML=r.slice().reverse().map(x=>`<tr><td>${esc(mname(x.month,true))}</td><td class="${x.profit<0?'down':'up'}">${esc(signed(x.profit))}${x.pct==null?'':` <span class="note">(${esc((x.pct>0?'+':'')+(+x.pct.toFixed(2))+'%')})</span>`}</td>${on?`<td class="pink">${esc(fmt(x.growth))}</td>`:''}<td>${esc(fmt(x.bal))}</td><td><button class="ghost" data-e="${esc(x.month)}">${T('Edit')}</button> <button class="ghost" data-d="${esc(x.month)}">${T('Delete')}</button></td></tr>`).join('');
 }
 
 const svg=$('chart');
 function draw(){
   const W=svg.clientWidth||600,H=svg.clientHeight||300,r=rows(),start=num(st.settings.start);
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  if(!r.length){cs=null;svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mute)" font-size="15">Your balance over time will be drawn here</text>`;return}
-  const pts=[{l:'Start',ll:'Starting amount',b:start},...r.map(x=>({l:mname(x.month),ll:mname(x.month,true),b:x.bal,x}))];
+  if(!r.length){cs=null;svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mute)" font-size="15">${T('Your balance over time will be drawn here')}</text>`;return}
+  const pts=[{l:T('Start'),ll:T('Starting amount'),b:start},...r.map(x=>({l:mname(x.month),ll:mname(x.month,true),b:x.bal,x}))];
   const vals=pts.map(p=>p.b),lo=Math.min(0,...vals),hi=Math.max(1,...vals);
   const pl=8,pr=8,pt=26,pb=28,n=pts.length;
   const X=i=>pl+i*(W-pl-pr)/(n-1),Y=v=>pt+(hi-v)/(hi-lo||1)*(H-pt-pb);
@@ -530,7 +541,7 @@ function draw(){
   const lp=pts[n-1];
   svg.innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)" stop-opacity=".35"/><stop offset="1" stop-color="var(--sky)" stop-opacity="0"/></linearGradient></defs>
   <line x1="${pl}" x2="${W-pr}" y1="${Y(start)}" y2="${Y(start)}" stroke="var(--pink)" stroke-dasharray="4 5" stroke-width="1.5"/>
-  <text x="${W-pr}" y="${Y(start)+18}" text-anchor="end" fill="var(--pink)" font-size="13">Started with ${esc(fmt(start,true))}</text>
+  <text x="${W-pr}" y="${Y(start)+18}" text-anchor="end" fill="var(--pink)" font-size="13">${LANG==='sk'?'Začiatok: ':'Started with '}${esc(fmt(start,true))}</text>
   <path d="${area}" fill="url(#g)"/>
   <path d="${line}" fill="none" stroke="var(--sky)" stroke-width="3" stroke-linejoin="round"/>
   <circle cx="${X(n-1)}" cy="${Y(lp.b)}" r="5" fill="var(--sky)"/>
@@ -557,9 +568,9 @@ function chartAt(i){
   const nodes=[el('div','t1',p.ll),el('b','',fmt(p.b))];
   if(p.x){
     const d=p.x.profit,pc=p.x.pct;
-    nodes.push(el('div',d<0?'gn':'gp',`${signed(d)}${pc==null?'':' ('+pctTxt(pc)+')'} this month`));
-    if(gOn()&&p.x.growth)nodes.push(el('div','t1',`${fmt(p.x.growth)} growth`));
-    if(cs.start)nodes.push(el('div','t1',`${pctTxt((p.b-cs.start)/cs.start*100)} since you started`));
+    nodes.push(el('div',d<0?'gn':'gp',`${signed(d)}${pc==null?'':' ('+pctTxt(pc)+')'} ${LANG==='sk'?'tento mesiac':'this month'}`));
+    if(gOn()&&p.x.growth)nodes.push(el('div','t1',LANG==='sk'?`rast ${fmt(p.x.growth)}`:`${fmt(p.x.growth)} growth`));
+    if(cs.start)nodes.push(el('div','t1',`${pctTxt((p.b-cs.start)/cs.start*100)} ${LANG==='sk'?'od začiatku':'since you started'}`));
   }
   const b=svg.getBoundingClientRect();
   tipShow(nodes,b.left+x*b.width/svg.viewBox.baseVal.width,b.top+y*b.height/svg.viewBox.baseVal.height);
@@ -582,11 +593,11 @@ function project(r){
   let bal=last?last.bal:num(st.settings.start),put=bal;const out=[];
   for(let y=1;y<=yrs;y++){for(let i=0;i<12;i++){bal=(bal>0?bal*(1+rm):bal)+mon;put+=mon}out.push({y,bal,put})}
   const end=out[out.length-1];
-  $('plbl').textContent=`Your balance in ${yrs} years`;
+  $('plbl').textContent=LANG==='sk'?`Tvoj zostatok o ${yrs} rokov`:`Your balance in ${yrs} years`;
   $('pbig').textContent=fmt(Math.round(end.bal));
-  $('psplit').textContent=`${fmt(Math.round(end.put))} from your money and profits, ${fmt(Math.round(end.bal-end.put))} from growth`;
+  $('psplit').textContent=LANG==='sk'?`${fmt(Math.round(end.put))} z tvojich peňazí a ziskov, ${fmt(Math.round(end.bal-end.put))} z rastu`:`${fmt(Math.round(end.put))} from your money and profits, ${fmt(Math.round(end.bal-end.put))} from growth`;
   const max=Math.max(1,end.bal),stp=yrs>10?Math.ceil(yrs/10):1;
-  $('pbars').innerHTML=out.filter(x=>x.y%stp===0||x.y===yrs).map(x=>`<div style="display:grid;grid-template-columns:4.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px"><span class="note">Year ${x.y}</span><div style="display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--faint)"><div style="width:${Math.max(0,x.put)/max*100}%;background:var(--sky)"></div><div style="width:${Math.max(0,x.bal-x.put)/max*100}%;background:var(--pink)"></div></div><span style="text-align:right">${esc(fmt(x.bal,true))}</span></div>`).join('');
+  $('pbars').innerHTML=out.filter(x=>x.y%stp===0||x.y===yrs).map(x=>`<div style="display:grid;grid-template-columns:4.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px"><span class="note">${LANG==='sk'?'Rok':'Year'} ${x.y}</span><div style="display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--faint)"><div style="width:${Math.max(0,x.put)/max*100}%;background:var(--sky)"></div><div style="width:${Math.max(0,x.bal-x.put)/max*100}%;background:var(--pink)"></div></div><span style="text-align:right">${esc(fmt(x.bal,true))}</span></div>`).join('');
 }
 
 function preview(){
@@ -612,21 +623,22 @@ async function putSettings(s){st.settings=s;render();if(mode==='db')await saveSe
 function setSoon(patch,wait){
   st.settings={...st.settings,...patch};render();
   clearTimeout(setT);if(mode==='loading')return;
-  setT=setTimeout(async()=>{try{if(mode==='db')await saveSettingsRemote({...st.settings});else saveLocal();$('optsaved').textContent='Saved.'}catch(x){toast('That setting did not save. Please try again.')}},wait);
+  setT=setTimeout(async()=>{try{if(mode==='db')await saveSettingsRemote({...st.settings});else saveLocal();$('optsaved').textContent=T('Saved.')}catch(x){toast('That setting did not save. Please try again.')}},wait);
 }
 
 function ready(m,msg){
   mode=m;$('save').disabled=false;$('ssave').disabled=false;
-  $('status').textContent=msg;render();if(needSetup())$('start').focus({preventScroll:true});
-  $('where').textContent=m==='db'?'Saved to your account. Only you can see your numbers.':(sbc?'Saved in this browser only. Sign in to keep it safe across devices.':'Saved in this browser only.');
+  $('status').textContent=T(msg);render();if(needSetup())$('start').focus({preventScroll:true});
+  $('where').textContent=m==='db'?T('Saved to your account. Only you can see your numbers.'):(sbc?T('Saved in this browser only. Sign in to keep it safe across devices.'):T('Saved in this browser only.'));
   acctUI();
 }
-function useLocal(msg){if(mode==='db')return;st={settings:{start:0,currency:'USD'},months:{}};loadLocal();syncForm();render();ready('local',msg||'Saved in this browser')}
+function useLocal(msg){if(mode==='db')return;st={settings:{start:0,currency:'USD'},months:{}};loadLocal();syncForm();render();ready('local',msg||T('Saved in this browser'))}
 function syncForm(){
   if(document.activeElement!==$('start'))$('start').value=st.settings.setup||num(st.settings.start)?st.settings.start:'';
   $('cur').value=CURS.includes(st.settings.currency)?st.settings.currency:'USD';
   if(typeof st.settings.nick==='string')try{localStorage.setItem(NK,st.settings.nick)}catch(x){}
   if(draft)return;
+  if((st.settings.lang==='sk'||st.settings.lang==='en')&&st.settings.lang!==LANG){let r=false;try{if(!sessionStorage.getItem('compoundify.lr')){sessionStorage.setItem('compoundify.lr','1');localStorage.setItem('compoundify.lang',st.settings.lang);r=true}}catch(x){}if(r)return location.reload()}
   if(st.settings.palette)applyPal(st.settings.palette);
   syncOpts(st.settings);
 }
@@ -635,7 +647,7 @@ function syncOpts(o){
   $('rate').value=o.rate??5;
   $('gon').checked=o.growOn===true;$('amton').checked=o.amtOn===true;$('ratebox').hidden=o.growOn!==true;
   $('scur').value=CURS.includes(o.currency)?o.currency:'USD';
-  $('nick').value=typeof o.nick==='string'?o.nick:'';
+  $('nick').value=typeof o.nick==='string'?o.nick:'';$('lang').value=o.lang==='sk'||o.lang==='en'?o.lang:LANG;
   const e=$('pal-'+(o.palette||'navy'));if(e)e.checked=true;
 }
 
@@ -661,7 +673,7 @@ async function connect(){
 async function switchUser(ses){
   const s=sbc;acct=ses?.user||null;const id=acct?.id||null;
   if(!id){uid=null;db=null;mode='loading';return useLocal()}
-  uid=id;db=s;mode='loading';$('status').textContent='Loading your data…';
+  uid=id;db=s;mode='loading';$('status').textContent=T('Loading your data…');
   try{
     const [a,b]=await Promise.all([s.from('settings').select('data').eq('user_id',id).maybeSingle(),s.from('months').select('month,data').eq('user_id',id)]);
     if(a.error)throw a.error;if(b.error)throw b.error;
@@ -678,24 +690,24 @@ async function switchUser(ses){
       }
     }
     st={settings:{start:0,currency:'USD',...(settings||{})},months:ms};
-    syncForm();ready('db','Saved to your account');
+    syncForm();ready('db',T('Saved to your account'));
     if(imported)toast('Your numbers from this browser are now saved to your account');
   }catch(e){console.error(e);uid=null;db=null;mode='loading';useLocal('Couldn\'t reach your account. Saving in this browser for now.')}
 }
 function acctUI(){
   const has=!!sbc,on=mode==='db'&&!!acct;
   $('acctb').hidden=!has;$('acctcard').hidden=!has;
-  $('acctb').textContent=on?'Account':'Sign in';
-  $('acctline').textContent=on?`Signed in as ${acct.email}. Your numbers are saved to your account and only you can see them.`:'You\'re not signed in. Your numbers are saved in this browser only.';
-  $('acctgo').textContent=on?'Sign out':'Sign in or create an account';
+  $('acctb').textContent=on?T('Account'):T('Sign in');
+  $('acctline').textContent=on?LANG==='sk'?`Prihlásený účet: ${acct.email}. Tvoje čísla sú uložené v účte a vidíš ich iba ty.`:`Signed in as ${acct.email}. Your numbers are saved to your account and only you can see them.`:T('You\'re not signed in. Your numbers are saved in this browser only.');
+  $('acctgo').textContent=on?T('Sign out'):T('Sign in or create an account');
 }
-const AUTH={in:['Sign in','Sign in to keep your numbers safe and see them on any device.','Sign in'],up:['Create your account','It\'s free, and your numbers stay private to you. Anything you\'ve already entered in this browser comes with you.','Create account'],forgot:['Reset your password','Enter your email and we\'ll send you a link to choose a new password.','Send reset link'],reset:['Choose a new password','Enter a new password for your account.','Save password']};
+const AUTH={in:['Sign in',T('Sign in to keep your numbers safe and see them on any device.'),T('Sign in')],up:['Create your account',T('It\'s free, and your numbers stay private to you. Anything you\'ve already entered in this browser comes with you.'),T('Create account')],forgot:['Reset your password',T('Enter your email and we\'ll send you a link to choose a new password.'),T('Send reset link')],reset:['Choose a new password',T('Enter a new password for your account.'),T('Save password')]};
 function openAuth(m){
   aMode=m||'in';const t=AUTH[aMode];
-  $('atitle').textContent=t[0];$('anote').textContent=t[1];$('ago').textContent=t[2];$('amsg').textContent='';
+  $('atitle').textContent=T(t[0]);$('anote').textContent=t[1];$('ago').textContent=t[2];$('amsg').textContent='';
   $('apassbox').hidden=aMode==='forgot';$('aemailbox').hidden=aMode==='reset';
   $('apass').autocomplete=aMode==='in'?'current-password':'new-password';
-  $('aswap').textContent=aMode==='up'?'Already have an account? Sign in':'New here? Create an account';
+  $('aswap').textContent=aMode==='up'?T('Already have an account? Sign in'):T('New here? Create an account');
   $('aforgot').hidden=aMode!=='in';$('alinks').hidden=aMode==='reset';
   if(!$('auth').open)$('auth').showModal();
   $(aMode==='reset'?'apass':'aemail').focus();
@@ -709,11 +721,11 @@ const authErr=x=>{const m=String(x?.message||'');
   return'Something went wrong. Please try again.'};
 
 function toast(msg,fn){
-  $('tmsg').textContent=msg;undoFn=fn;$('undo').hidden=!fn;$('toast').classList.add('show');
+  $('tmsg').textContent=T(msg);undoFn=fn;$('undo').hidden=!fn;$('toast').classList.add('show');
   clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').classList.remove('show');undoFn=null},6000);
 }
-const fail=e=>{$('fmsg').textContent='That did not save. '+(e&&e.code==='invalid_argument'?'Your access to this page is view-only.':'Please try again.')};
-const HINT='Had a loss? Slide below zero or type a minus, like -2%. The percentage is worked out from your balance at the start of that month.';
+const fail=e=>{$('fmsg').textContent=T('That did not save. ')+(e&&e.code==='invalid_argument'?T('Your access to this page is view-only.'):T('Please try again.'))};
+const HINT=T('Had a loss? Slide below zero or type a minus, like -2%. The percentage is worked out from your balance at the start of that month.');
 function nextMonth(){
   const r=rows();if(!r.length)return thisMonth();
   const [y,m]=r[r.length-1].month.split('-').map(Number),d=new Date(y,m,1);
@@ -724,22 +736,22 @@ function resetForm(){
   const lk=Object.values(st.months).sort((a,b)=>a.month<b.month?-1:1).pop();
   editing=null;pendingReplace=null;$('f').reset();setMonth(nextMonth());
   $('kpct').checked=true;if(lk&&lk.kind==='pct'){$('pn').value=$('pr').value=num(lk.pct)}$('fmsg').textContent=HINT;
-  $('ftitle').textContent='Add a month';$('save').textContent='Save month';$('cancel').hidden=true;preview();
+  $('ftitle').textContent=T('Add a month');$('save').textContent=T('Save month');$('cancel').hidden=true;preview();
 }
 
 $('profit').addEventListener('input',preview);
 /* month picker */
 let mpY=new Date().getFullYear();
 function setMonth(v){$('month').value=v;mpLabel()}
-function mpLabel(){const v=$('month').value;$('mpbt').textContent=validM(v)?mname(v,true):'Choose a month'}
+function mpLabel(){const v=$('month').value;$('mpbt').textContent=validM(v)?mname(v,true):T('Choose a month')}
 function mpDraw(){
   $('mpy').textContent=String(mpY);
   const sel=$('month').value,now=thisMonth();
   const g=$('mpg');g.textContent='';
   for(let i=0;i<12;i++){
     const v=mpY+'-'+String(i+1).padStart(2,'0'),b=document.createElement('button');
-    b.type='button';b.dataset.m=v;b.textContent=new Date(mpY,i,1).toLocaleDateString(undefined,{month:'short'});
-    b.setAttribute('aria-label',mname(v,true)+(st.months[v]?', has an entry':''));
+    b.type='button';b.dataset.m=v;b.textContent=new Date(mpY,i,1).toLocaleDateString(LOC,{month:'short'});
+    b.setAttribute('aria-label',mname(v,true)+(st.months[v]?T(', has an entry'):''));
     if(v===sel){b.classList.add('sel');b.setAttribute('aria-current','true')}
     if(v===now)b.classList.add('now');
     if(st.months[v])b.classList.add('has');
@@ -775,15 +787,15 @@ for(const k of['kamt','kpct'])$(k).addEventListener('change',preview);
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();
   const month=$('month').value,profit=num($('profit').value),isP=$('kpct').checked;
-  if(!validM(month)||(!isP&&$('profit').value==='')){$('fmsg').textContent='Pick a month and enter your profit for it.';return}
+  if(!validM(month)||(!isP&&$('profit').value==='')){$('fmsg').textContent=T('Pick a month and enter your profit for it.');return}
   const prev=st.months[month],old=editing&&editing!==month?st.months[editing]:null;
-  if(prev&&editing!==month){if(pendingReplace!==month){pendingReplace=month;$('fmsg').textContent=`${mname(month,true)} already has an entry. Press Save again to replace it.`;return}}
+  if(prev&&editing!==month){if(pendingReplace!==month){pendingReplace=month;$('fmsg').textContent=LANG==='sk'?`${mname(month,true)} už má záznam. Stlač Uložiť znova a nahradíš ho.`:`${mname(month,true)} already has an entry. Press Save again to replace it.`;return}}
   const m=isP?{month,kind:'pct',pct:num($('pn').value),profit:0,at:Date.now()}:{month,kind:'amt',profit,at:Date.now()};
   try{
     $('save').disabled=true;
     if(old)await delMonth(editing);
     await putMonth(m);
-    toast(`${mname(month,true)} saved`,async()=>{try{if(prev)await putMonth(prev);else await delMonth(month);if(old)await putMonth(old)}catch(x){fail(x)}});
+    toast(LANG==='sk'?`${mname(month,true)} uložený`:`${mname(month,true)} saved`,async()=>{try{if(prev)await putMonth(prev);else await delMonth(month);if(old)await putMonth(old)}catch(x){fail(x)}});
     resetForm();
   }catch(x){fail(x)}finally{$('save').disabled=false}
 });
@@ -794,27 +806,27 @@ $('tb').addEventListener('click',async e=>{
     const m=st.months[b.dataset.e];if(!m)return;
     editing=m.month;setMonth(m.month);
     if(m.kind==='pct'){$('kpct').checked=true;$('pn').value=$('pr').value=num(m.pct);$('profit').value=''}else{$('kamt').checked=true;$('profit').value=m.profit}
-    $('ftitle').textContent='Edit '+mname(m.month,true);$('save').textContent='Save changes';$('cancel').hidden=false;preview();
+    $('ftitle').textContent=T('Edit ')+mname(m.month,true);$('save').textContent=T('Save changes');$('cancel').hidden=false;preview();
     $('add').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$(m.kind==='pct'?'pn':'profit').focus({preventScroll:true});
   }else if(b.dataset.d){
     const m=st.months[b.dataset.d];if(!m)return;
-    try{await delMonth(m.month);toast(`${mname(m.month,true)} deleted`,async()=>{try{await putMonth(m)}catch(x){fail(x)}})}catch(x){fail(x)}
+    try{await delMonth(m.month);toast(LANG==='sk'?`${mname(m.month,true)} odstránený`:`${mname(m.month,true)} deleted`,async()=>{try{await putMonth(m)}catch(x){fail(x)}})}catch(x){fail(x)}
   }
 });
 $('undo').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('toast').classList.remove('show');if(f)f()});
 $('sf').addEventListener('submit',async e=>{
   e.preventDefault();
-  if($('start').value===''){$('smsg').textContent='Enter your starting amount (0 is fine).';return}
+  if($('start').value===''){$('smsg').textContent=T('Enter your starting amount (0 is fine).');return}
   $('smsg').textContent='';
   const first=!st.settings.setup;
-  try{setupOpen=false;await putSettings({...st.settings,start:num($('start').value),currency:$('cur').value,setup:true});toast(first?'You\'re set. Add your first month below.':'Starting amount saved')}catch(x){setupOpen=true;render();$('smsg').textContent='That did not save. Please try again.'}
+  try{setupOpen=false;await putSettings({...st.settings,start:num($('start').value),currency:$('cur').value,setup:true});toast(first?T('You\'re set. Add your first month below.'):T('Starting amount saved'))}catch(x){setupOpen=true;render();$('smsg').textContent=T('That did not save. Please try again.')}
 });
-$('chg').addEventListener('click',()=>{syncForm();setupOpen=true;$('sftitle').textContent='Change your starting amount';$('sfnote').textContent='Everything on the page is worked out again from the new amount.';$('ssave').textContent='Save';$('scancel').hidden=false;render();$('start').focus()});
+$('chg').addEventListener('click',()=>{syncForm();setupOpen=true;$('sftitle').textContent=T('Change your starting amount');$('sfnote').textContent=T('Everything on the page is worked out again from the new amount.');$('ssave').textContent='Save';$('scancel').hidden=false;render();$('start').focus()});
 $('scancel').addEventListener('click',()=>{setupOpen=false;syncForm();render()});
 $('cur').addEventListener('change',()=>{st.settings={...st.settings,currency:$('cur').value};render()});
 $('mon').addEventListener('input',()=>{monTouched=true;project(rows())});
 $('yrs').addEventListener('change',()=>project(rows()));
-const dset=patch=>{if(!draft)draft={...st.settings};Object.assign(draft,patch);$('optsaved').textContent='You have changes that aren\'t applied yet.'};
+const dset=patch=>{if(!draft)draft={...st.settings};Object.assign(draft,patch);$('optsaved').textContent=T('You have changes that aren\'t applied yet.')};
 $('rate').addEventListener('input',()=>dset({rate:Math.min(50,Math.max(0,num($('rate').value)))}));
 $('gon').addEventListener('change',()=>{dset({growOn:$('gon').checked});$('ratebox').hidden=!$('gon').checked});
 $('apply').addEventListener('click',async()=>{
@@ -827,14 +839,16 @@ $('apply').addEventListener('click',async()=>{
     $('apply').disabled=true;
     await putSettings({...st.settings,...d});
     if(palChanged)applyPal(d.palette);
-    $('optsaved').textContent='Your changes take effect when you press Apply.';
+    if((d.lang==='sk'||d.lang==='en')&&d.lang!==LANG){try{localStorage.setItem('compoundify.lang',d.lang)}catch(x){}location.hash='overview';return location.reload()}
+    $('optsaved').textContent=T('Your changes take effect when you press Apply.');
     location.hash='overview';toast('Settings applied');
-  }catch(x){draft=d;$('optsaved').textContent='That did not save. Please try again.'}finally{$('apply').disabled=false}
+  }catch(x){draft=d;$('optsaved').textContent=T('That did not save. Please try again.')}finally{$('apply').disabled=false}
 });
 $('gf').addEventListener('submit',e=>e.preventDefault());
 $('amton').addEventListener('change',()=>dset({amtOn:$('amton').checked}));
 $('scur').addEventListener('change',()=>dset({currency:$('scur').value}));
 $('pals').addEventListener('change',e=>{if(e.target.name==='pal'){dset({palette:e.target.value});document.documentElement.dataset.pal=e.target.value}});
+$('lang').addEventListener('change',()=>dset({lang:$('lang').value}));
 $('nick').addEventListener('input',()=>dset({nick:$('nick').value.trim().slice(0,40)}));
 let replayT=null;
 function replayLogo(){
@@ -854,7 +868,7 @@ $('aswap').addEventListener('click',()=>openAuth(aMode==='up'?'in':'up'));
 $('aforgot').addEventListener('click',()=>openAuth('forgot'));
 $('af').addEventListener('submit',async e=>{
   e.preventDefault();const s=sbc;if(!s)return;
-  const email=$('aemail').value.trim(),pw=$('apass').value,msg=t=>{$('amsg').textContent=t},back=location.origin+location.pathname;
+  const email=$('aemail').value.trim(),pw=$('apass').value,msg=t=>{$('amsg').textContent=T(t)},back=location.origin+location.pathname;
   if(aMode!=='reset'&&!/^\S+@\S+\.\S+$/.test(email))return msg('Enter your email address.');
   if(aMode!=='forgot'&&pw.length<8)return msg('Passwords need at least 8 characters.');
   $('ago').disabled=true;msg('');
