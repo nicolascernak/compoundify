@@ -218,6 +218,13 @@ footer .fine{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 footer a{color:var(--sky)}
 :root[lang=sk] [data-l=en],:root:not([lang=sk]) [data-l=sk]{display:none}
 #privv .wrap{max-width:760px}#privv h2{margin-top:28px}#privv li{margin:6px 0}#privv p,#privv li{line-height:1.6}#privv a{color:var(--sky)}
+:root[data-pal=society]{color-scheme:light;--bg:#F2F1EF;--bg2:#E9E4DF;--bg3:#D9D2CC;--sky:#723E31;--ink:#2B1A14;--mute:#6B5850;--pink:#A67564;--line:rgba(114,62,49,.18);--onacc:#fff;--faint:rgba(217,177,142,.22)}
+:root[data-pal=society] #overview{background:linear-gradient(180deg,#F2F1EF 0%,#ECE6E0 70%,#E3D6CA 100%)}
+:root[data-pal=society] #profits{background:#E9E4DF}
+:root[data-pal=society] .primary{background:#723E31;color:#fff}
+:root[data-pal=society] .bar .k{background:linear-gradient(180deg,#D9B18E,#A67564)}
+:root[data-pal=society] .bar .n{background:#723E31;opacity:.55}
+:root[data-pal=society] #welcome{background:linear-gradient(180deg,#F2F1EF 0%,#D9D2CC 100%)}
 </style>
 <script>document.documentElement.classList.add('intro')</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -496,7 +503,7 @@ document.documentElement.lang=LANG;document.title=T(document.title);trDom(docume
 $('lang').value=LANG;
 const CURS=['USD','EUR','GBP','CAD','AUD','CHF','JPY','CZK','PLN','SEK','NOK','DKK','INR','BRL','MXN','ZAR'];
 $('cur').innerHTML=$('scur').innerHTML=CURS.map(c=>`<option value="${c}">${c}</option>`).join('');
-const PALS=[['navy',T('Deep navy'),['#0a2540','#8fd3ff','#ff5c8a']],['forest',T('Forest'),['#0d2b1f','#7ee0a8','#ffc857']],['plum',T('Night plum'),['#1a0f1f','#c7b3ff','#ff8fa3']],['light',T('Clean light'),['#ffffff','#1769c2','#d81b60']],['sand',T('Warm sand'),['#fbf7f0','#0f6e6e','#d9480f']],['dusk',T('Miami Dusk'),['#160a2b','#3fe6d4','#ff4fa3','#ff8a3d']]];
+const PALS=[['navy',T('Deep navy'),['#0a2540','#8fd3ff','#ff5c8a']],['forest',T('Forest'),['#0d2b1f','#7ee0a8','#ffc857']],['plum',T('Night plum'),['#1a0f1f','#c7b3ff','#ff8fa3']],['light',T('Clean light'),['#ffffff','#1769c2','#d81b60']],['sand',T('Warm sand'),['#fbf7f0','#0f6e6e','#d9480f']],['society','High Society',['#F2F1EF','#D9D2CC','#D9B18E','#A67564','#723E31']],['dusk',T('Miami Dusk'),['#160a2b','#3fe6d4','#ff4fa3','#ff8a3d']]];
 $('pals').innerHTML=PALS.map(([k,n,c])=>`<label><input type="radio" name="pal" id="pal-${k}" value="${k}"><span><div class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</div>${n}</span></label>`).join('');
 const PK='compoundify.pal',NK='compoundify.nick',SEENK='compoundify.seen';
 async function welcome(){
